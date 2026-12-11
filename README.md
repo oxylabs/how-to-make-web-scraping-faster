@@ -10,6 +10,7 @@
   <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 </p>
 
+- [What makes web scraping slow?](#what-makes-web-scraping-slow)
 - [How do you speed up web scraping in Python?](#how-do-you-speed-up-web-scraping-in-python)
 - [Web scraping without optimization](#web-scraping-without-optimization)
 - [Preparation](#preparation)
@@ -17,7 +18,23 @@
 - [Web scraping using multiprocessing](#web-scraping-using-multiprocessing)
 - [Web scraping using multithreading](#web-scraping-using-multithreading)
 - [Asyncio for asynchronous programming](#asyncio-for-asynchronous-programming)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
 
+
+## What makes web scraping slow?
+
+Almost always, waiting. A synchronous scraper sends a request, blocks until the response
+arrives, parses it, then starts the next one — and spends the overwhelming majority of its life
+doing nothing at all. Parsing is real work, but it is rarely the bottleneck first.
+
+That diagnosis decides the fix. Waiting on the network is solved by concurrency —
+multithreading or `asyncio`. CPU-bound parsing is solved by parallelism across cores —
+multiprocessing. This tutorial implements all three against the same target and reports the
+timings, so the choice can be made on numbers rather than on habit.
 
 ## How do you speed up web scraping in Python?
 
@@ -235,3 +252,54 @@ Lastly, to run the `main()` coroutine, we'd need to use `asyncio.run(main())`
 In this example, **the execution time was 15.61 seconds**. 
 
 The asyncio approach, as expected, also showed great results compared to unoptimized script. Of course, this approach requires an entirely new way of thinking. If you have experience with `async-await` in any programming language, it won't be hard for you to use this approach for your web scraping jobs.
+
+## Practical use cases
+
+| Use case | What it shows |
+| --- | --- |
+| Measuring first | An unoptimised scraper, timed, as the baseline every other number is read against |
+| Multiprocessing | Work spread across CPU cores with a process pool |
+| Multithreading | Concurrent requests from one process, where the wait is the network |
+| Asyncio | An event loop handling many in-flight requests from a single thread |
+| Choosing an approach | Which of the three fits a given bottleneck, with timings for each |
+| Parsing cost | Where CPU time actually goes once fetching stops being the limit |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=how-to-make-web-scraping-faster&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Which approach should I use?
+
+If the job is dominated by network waiting, which scraping usually is, use asyncio or threads. If profiling shows the time is in parsing, use multiprocessing. The timings below cover all three against identical work.
+
+### Why doesn't multiprocessing help much with network waiting?
+
+Because it parallelises CPU work, and there is very little of it. You pay process start-up and inter-process communication costs to speed up the part that was never the bottleneck.
+
+### Is there a limit to how many concurrent requests I should send?
+
+Yes — both your own machine's sockets and the target's tolerance. Cap concurrency explicitly, and spread load across [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=how-to-make-web-scraping-faster&groupid=877) rather than pushing a single address harder.
+
+### What is the fastest option overall?
+
+Not sending the request yourself. [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=how-to-make-web-scraping-faster&groupid=877) runs the concurrency, rendering and retries on its own infrastructure and returns results, which removes the tuning problem rather than optimising it.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=how-to-make-web-scraping-faster&groupid=877) — collection at scale without tuning your own concurrency, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=how-to-make-web-scraping-faster&groupid=877)
+- [Asynchronous web scraping with Python](https://github.com/oxylabs/asynchronous-web-scraping-python)
+- [Concurrency vs parallelism](https://github.com/oxylabs/concurrency-vs-parallelism)
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=how-to-make-web-scraping-faster&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=how-to-make-web-scraping-faster&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=how-to-make-web-scraping-faster&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
